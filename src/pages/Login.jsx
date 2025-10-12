@@ -24,7 +24,7 @@ export default function LoginScreen() {
     console.log("Senha:", password);
     if (email && password) {
       console.log("Entrou");
-      navigate("/Dashboard");
+      navigate("/dashboard");
     }
   };
 
