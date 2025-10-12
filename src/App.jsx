@@ -1,11 +1,17 @@
-import "./App.css";
+import { Routes, Route } from "react-router-dom";
+import Dashboard from "@/pages/Dashboard";
+import Login from "@/pages/Login";
+import Teste from "@/pages/Teste";
+import "@/App.css";
 
 function App() {
   return (
-    <div className="mobile-conteiner flex items-center justify-center p-6">
-      <h1 className="text-9xl text-balance text-blue-300">
-        App Gestão de Ativos
-      </h1>
+    <div>
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/teste" element={<Teste />} />
+      </Routes>
     </div>
   );
 }
