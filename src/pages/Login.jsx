@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Navigate } from "react-router-dom";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button.jsx";
 import {
   Card,
@@ -8,19 +7,24 @@ import {
   CardTitle,
 } from "@/components/ui/card.jsx";
 import { Input } from "@/components/ui/input.jsx";
+import { useNavigate } from "react-router-dom";
 
-export default function LoginScreen({ onLogin }) {
-  console.log(onLogin);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+export default function LoginScreen() {
+  const emailRef = useRef(null);
+  const passwordRef = useRef(null);
+  const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
 
-    console.log("Valor: ", e);
-    console.log("Email enviado:", e.target.velue);
+    const email = emailRef.current.value;
+    const password = passwordRef.current.value;
+
+    console.log("Email:", email);
+    console.log("Senha:", password);
     if (email && password) {
-      return <Navigate to="/Dashboard" />;
+      console.log("Entrou");
+      navigate("/Dashboard");
     }
   };
 
@@ -41,20 +45,13 @@ export default function LoginScreen({ onLogin }) {
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <Input
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
+              <Input type="email" placeholder="Email" ref={emailRef} required />
             </div>
             <div>
               <Input
                 type="password"
                 placeholder="Senha"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                ref={passwordRef}
                 required
               />
             </div>
